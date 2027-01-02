@@ -88,13 +88,9 @@ We take advantage of the Windows Scheduler's ability to run command at system st
 * On the new agent node's Jenkins page, note the agent command line shown. 
 ** It will be like:
 
-[source,java]
+[source,bat]
 ----
-java \
-    -jar agent.jar \
-    -url <Jenkins URL> \
-    -secret <secret key> \
-    -name <agent name>
+java -jar agent.jar -url <Jenkins URL> -secret <secret key> -name <agent name>
 ----
 
 . Obtain the agent.jar file and copy it to your new Windows agent node
@@ -106,13 +102,9 @@ java \
 * Open the CMD window
 * Run the command the one like
 
-[source,java]
+[source,bat]
 ----
-java \
-    -jar agent.jar \
-    -url <Jenkins URL> \
-    -secret <secret key> \
-    -name <agent name>
+java -jar agent.jar -url <Jenkins URL> -secret <secret key> -name <agent name>
 ----
 
 * Go back to the node's web page in Jenkins.  If everything works then page should say "Agent is connected"
@@ -133,26 +125,18 @@ java \
 *** Click Next
 ** Next page of the wizard
 *** Program/Script: enter "java.exe" (or the full path to your java.exe)
-*** Add arguments: enter the rest of the command, like
+*** Add arguments: enter the rest of the command on one line, without `java` and with the full path to agent.jar, like
 
-[source,java]
+[source,bat]
 ----
-java
-    -jar agent.jar \
-    -url <Jenkins URL> \
-    -secret <secret key> \
-    -name <agent name>
+-jar <path to agent.jar> -url <Jenkins URL> -secret <secret key> -name <agent name>
 ----
 
 *** eg:
 
-[source,java]
+[source,bat]
 ----
-java \
-    -jar D:\Scripts\jenkins\agent.jar \
-    -url http://jenkinshost.example.com \
-    -secret d6a84df1fc4f45ddc9c6ab34b08f13391983ffffffffffb3488b7d5ac77fbc7 \
-    -name buildNode1
+-jar D:\Scripts\jenkins\agent.jar -url http://jenkinshost.example.com -secret d6a84df1fc4f45ddc9c6ab34b08f13391983ffffffffffb3488b7d5ac77fbc7 -name buildNode1
 ----
 
 *** Click Next
